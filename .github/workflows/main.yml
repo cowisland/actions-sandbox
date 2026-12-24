@@ -3,7 +3,9 @@ name: First Hands-on
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: # 手動実行ボタンを有効化
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   hello-job:
@@ -12,7 +14,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run a script
+      - name: Run calc.py
         run: |
-          echo "Hello, GitHub Actions!"
-          python3 --version
+          echo "Running calc.py on Pull Request..."
+          python3 calc.py
